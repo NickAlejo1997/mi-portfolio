@@ -29,10 +29,6 @@ npx @tailwindcss/cli -i ./input.css -o ./output.css --watch
 - El portafolio abre en modo claro de forma predeterminada. El botón de la cabecera cambia el tema y guarda tu elección en el navegador.
 - Pulsa **Imprimir CV** y elige una impresora o **Guardar como PDF**. `print.css` controla la versión A4.
 
-## GitHub Pages
-
-El origen de publicación es la carpeta `/(root)` de la rama `main`.
-
 ## Referencias de diseño
 
 - [Minimalist Portfolio JSON de midudev](https://github.com/midudev/minimalist-portfolio-json)
