@@ -1,0 +1,124 @@
+@page {
+  size: A4;
+  margin: 14mm 16mm;
+}
+
+:root {
+  color-scheme: only light !important;
+  --color-canvas: #fff;
+  --color-card: #fff;
+  --color-ink: #141414;
+  --color-muted: #303030;
+  --color-line: #b9b9b9;
+  --color-tint: #fff;
+  --color-accent: #141414;
+}
+
+body {
+  font-size: 10pt;
+  line-height: 1.35;
+}
+
+[data-screen] {
+  display: none !important;
+}
+
+[data-paper] {
+  display: block !important;
+}
+
+#contenido {
+  max-width: none;
+  padding: 0;
+}
+
+.intro {
+  display: block;
+  padding: 0 0 4mm;
+  break-inside: avoid;
+}
+
+.intro h1 {
+  font-size: 27pt;
+  letter-spacing: -0.035em;
+}
+
+.intro .role {
+  margin-top: 1mm;
+  font-size: 13pt;
+}
+
+.intro [data-paper] {
+  margin-top: 2mm;
+  font-size: 9.5pt;
+  text-decoration: underline;
+}
+
+.cv-section {
+  display: block;
+  margin-top: 4mm;
+  padding: 0;
+  border: 0;
+}
+
+.cv-section h2 {
+  margin: 0 0 2mm;
+  font-size: 13pt;
+  break-after: avoid;
+}
+
+.about-copy {
+  max-width: none;
+  line-height: inherit;
+}
+
+.projects-grid {
+  display: block;
+  columns: 2;
+  column-gap: 6mm;
+  margin-top: 0;
+}
+
+.project {
+  display: inline-block;
+  width: 100%;
+  margin: 0 0 2.5mm;
+  padding: 0 0 2mm;
+  border: 0;
+  border-bottom: 0.5pt solid var(--color-line);
+  border-radius: 0;
+  break-inside: avoid;
+}
+
+.project h3 {
+  font-size: 11pt;
+}
+
+.project p {
+  margin-top: 0.65mm;
+  font-size: 9.5pt;
+  line-height: 1.32;
+}
+
+.project .tags {
+  margin-top: 0.8mm;
+}
+
+.tags li {
+  padding: 0;
+  border: 0;
+  font-size: 8.5pt;
+  line-height: 1.35;
+}
+
+.tags li + li::before {
+  content: "· ";
+}
+
+#tecnologias {
+  break-inside: avoid;
+}
+
+#tecnologias .tags {
+  column-gap: 1.15mm;
+}

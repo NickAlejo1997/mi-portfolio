@@ -1,0 +1,24 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Segoe UI", system-ui, sans-serif;
+  --color-canvas: light-dark(#f9f9f5, #141714);
+  --color-card: light-dark(#fff, #1c211d);
+  --color-ink: light-dark(#1b251e, #ebf0e8);
+  --color-muted: light-dark(#505e53, #aab8ad);
+  --color-line: light-dark(#dbe1d8, #333e35);
+  --color-tint: light-dark(#edf1e8, #263128);
+  --color-accent: light-dark(#255739, #a9d4b3);
+  --color-action: light-dark(#274633, #c0dfc5);
+  --color-on-action: light-dark(#fff, #16241a);
+}
+
+@layer base {
+  :root {
+    color-scheme: light;
+  }
+
+  :root:has(> head > meta[name="color-scheme"][content="dark"]) {
+    color-scheme: dark;
+  }
+}
