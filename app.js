@@ -1,6 +1,5 @@
 const themeMeta = document.querySelector('meta[name="color-scheme"]');
 const themeButton = document.querySelector('#theme-button');
-const printButton = document.querySelector('#print-button');
 const moonIcon = themeButton.querySelector('[data-moon]');
 const sunIcon = themeButton.querySelector('[data-sun]');
 const storageKey = 'portfolio-color-scheme';
@@ -33,8 +32,5 @@ window.addEventListener('storage', (event) => {
   }
 });
 
-printButton.addEventListener('click', () => window.print());
-
 applyTheme(themeMeta.content);
 themeButton.hidden = false;
-printButton.hidden = false;

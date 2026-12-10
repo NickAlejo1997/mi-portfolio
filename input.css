@@ -9,8 +9,6 @@
   --color-line: light-dark(#dbe1d8, #333e35);
   --color-tint: light-dark(#edf1e8, #263128);
   --color-accent: light-dark(#255739, #a9d4b3);
-  --color-action: light-dark(#274633, #c0dfc5);
-  --color-on-action: light-dark(#fff, #16241a);
 }
 
 @layer base {

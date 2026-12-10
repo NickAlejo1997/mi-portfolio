@@ -48,9 +48,16 @@ body {
   font-size: 13pt;
 }
 
+.intro .location {
+  margin-top: 1mm;
+}
+
 .intro [data-paper] {
   margin-top: 2mm;
   font-size: 9.5pt;
+}
+
+.intro [data-paper] a {
   text-decoration: underline;
 }
 
@@ -121,4 +128,12 @@ body {
 
 #tecnologias .tags {
   column-gap: 1.15mm;
+}
+
+#tecnologias .tags li {
+  display: block;
+}
+
+#tecnologias .tags svg {
+  display: none;
 }
