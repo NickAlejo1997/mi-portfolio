@@ -112,6 +112,7 @@ body {
 }
 
 .tags li {
+  display: block;
   padding: 0;
   border: 0;
   font-size: 8.5pt;
@@ -122,18 +123,14 @@ body {
   content: "· ";
 }
 
+.tags svg {
+  display: none;
+}
+
 #tecnologias {
   break-inside: avoid;
 }
 
 #tecnologias .tags {
   column-gap: 1.15mm;
-}
-
-#tecnologias .tags li {
-  display: block;
-}
-
-#tecnologias .tags svg {
-  display: none;
 }

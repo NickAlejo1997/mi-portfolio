@@ -11,6 +11,16 @@
   --color-accent: light-dark(#255739, #a9d4b3);
 }
 
+@utility tags {
+  & > li {
+    @apply inline-flex items-center gap-1.5;
+  }
+
+  & svg {
+    @apply size-[1em] shrink-0 text-accent;
+  }
+}
+
 @layer base {
   :root {
     color-scheme: light;
