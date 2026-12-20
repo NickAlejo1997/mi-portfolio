@@ -33,6 +33,10 @@
 }
 
 @layer components {
+  :root:has(#visor-pdf:modal) {
+    overscroll-behavior-x: none;
+  }
+
   #visor-pdf:modal {
     max-block-size: calc(100dvh - 1.5rem);
     overscroll-behavior: contain;
@@ -53,6 +57,36 @@
     container-type: size;
     block-size: min(76vw, 47rem);
     overscroll-behavior: contain;
+  }
+
+  #cargando-pdf, #error-pdf {
+    @apply max-w-sm flex-col text-center;
+  }
+
+  @container (height < 14rem) and (width >= 30rem) {
+    #cargando-pdf, #error-pdf {
+      @apply max-w-xl flex-row text-start;
+    }
+  }
+
+  #cargando-pdf progress::-webkit-progress-bar {
+    background: none;
+  }
+
+  #cargando-pdf progress::-moz-progress-bar {
+    background: none;
+  }
+
+  .pdf-warning {
+    background: light-dark(#f9e6ca, #473724);
+    color: light-dark(#8b4815, #ffd293);
+  }
+
+  @media (forced-colors: active) {
+    #cargando-pdf progress {
+      border-color: GrayText;
+      border-block-start-color: CanvasText;
+    }
   }
 
   #pagina-pdf canvas {

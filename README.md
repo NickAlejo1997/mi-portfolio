@@ -53,9 +53,13 @@ En certificados, `tipo` indica si es un curso o un módulo. El campo opcional `i
 
 Selecciona una credencial y usa **Anterior** o **Siguiente** para recorrer los PDF de esa galería sin cerrar el visor. El contador indica la posición en el JSON. Al llegar al primer o al último documento, se desactiva el botón correspondiente.
 
+En el móvil, desliza un dedo sobre el PDF hacia la **izquierda** para avanzar o hacia la **derecha** para volver. Si amplías el documento con los controles del visor o con dos dedos, puedes recorrerlo sin cambiar de PDF. Vuelve al **100 %** en el visor y al zoom normal del navegador para reactivar los gestos de navegación.
+
 También puedes usar **←** y **→**. Si el documento ampliado tiene el foco, las flechas permiten desplazarte por él. Cada PDF se abre en su primera página y ajustado a la ventana. Si tiene varias páginas, aparecen controles separados para pasar de página.
 
 Pulsa el porcentaje para restablecer el zoom o **Descargar** para guardar el PDF actual. Cierra el visor con la **X**, con **Esc** o pulsando fuera del modal. Las galerías y el visor se omiten al imprimir el CV.
+
+Si la vista previa falla, pulsa **Reintentar** para volver a cargar el mismo PDF o **Descargar** para abrirlo en tu dispositivo.
 
 El visor utiliza [PDF.js de Mozilla](https://mozilla.github.io/pdf.js/) y se carga al abrir la primera credencial. Los archivos de [assets/pdfjs/](assets/pdfjs/) proceden de `pdfjs-dist@5.6.205` y se distribuyen con su [licencia Apache 2.0](assets/pdfjs/LICENSE). Para actualizarlo, sustituye juntos `legacy/build/pdf.min.mjs` y `legacy/build/pdf.worker.min.mjs` por los de la misma versión, conserva la licencia y usa la extensión `.js` para que el servidor local entregue los módulos como JavaScript.
 
