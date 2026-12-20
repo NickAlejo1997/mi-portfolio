@@ -1,0 +1,77 @@
+[
+  {
+    "nombre": "Claude 101",
+    "imagen": "assets/insignias/claude-101.png",
+    "pdf": "pdf/claude-101.pdf"
+  },
+  {
+    "nombre": "Claude Code 101",
+    "imagen": "assets/insignias/claude-code-101.png",
+    "pdf": "pdf/claude-code-101.pdf"
+  },
+  {
+    "nombre": "Introduction to Claude Cowork",
+    "imagen": "assets/insignias/introduction-to-claude-cowork.png",
+    "pdf": "pdf/introduction-to-claude-cowork.pdf"
+  },
+  {
+    "nombre": "Introduction to Claude Tag",
+    "imagen": "assets/insignias/introduction-to-claude-tag.png",
+    "pdf": "pdf/introduction-to-claude-tag.pdf"
+  },
+  {
+    "nombre": "Claude Platform 101",
+    "imagen": "assets/insignias/claude-platform-101.png",
+    "pdf": "pdf/claude-platform-101.pdf"
+  },
+  {
+    "nombre": "Claude Code in action",
+    "imagen": "assets/insignias/claude-code-in-action.png",
+    "pdf": "pdf/claude-code-in-action.pdf"
+  },
+  {
+    "nombre": "Introduction to Model Context Protocol",
+    "imagen": "assets/insignias/introduction-to-model-context-protocol.png",
+    "pdf": "pdf/introduction-to-model-context-protocol.pdf"
+  },
+  {
+    "nombre": "Model Context Protocol: Advanced topics",
+    "imagen": "assets/insignias/model-context-protocol-advanced-topics.png",
+    "pdf": "pdf/model-context-protocol-advanced-topics.pdf"
+  },
+  {
+    "nombre": "Deploying Claude Enterprise with confidence: The five decisions that shape your rollout",
+    "imagen": "assets/insignias/deploying-claude-enterprise-with-confidence.png",
+    "pdf": "pdf/deploying-claude-enterprise-with-confidence.pdf"
+  },
+  {
+    "nombre": "AI Fluency: Framework and foundations",
+    "imagen": "assets/insignias/ai-fluency-framework-foundations.png",
+    "pdf": "pdf/ai-fluency-framework-foundations.pdf"
+  },
+  {
+    "nombre": "AI capabilities and limitations",
+    "imagen": "assets/insignias/ai-capabilities-and-limitations.png",
+    "pdf": "pdf/ai-capabilities-and-limitations.pdf"
+  },
+  {
+    "nombre": "Building effective human-agent teams (beta)",
+    "imagen": "assets/insignias/building-effective-human-agent-teams.png",
+    "pdf": "pdf/building-effective-human-agent-teams.pdf"
+  },
+  {
+    "nombre": "Building with the Claude API",
+    "imagen": "assets/insignias/building-with-the-claude-api.png",
+    "pdf": "pdf/building-with-the-claude-api.pdf"
+  },
+  {
+    "nombre": "Tool use with the Messages API",
+    "imagen": "assets/insignias/tool-use-with-the-messages-api.png",
+    "pdf": "pdf/tool-use-with-the-messages-api.pdf"
+  },
+  {
+    "nombre": "Introduction to evals",
+    "imagen": "assets/insignias/introduction-to-evals.png",
+    "pdf": "pdf/introduction-to-evals.pdf"
+  }
+]

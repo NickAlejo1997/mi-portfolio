@@ -4,13 +4,56 @@ Portafolio estático en español hecho con HTML, JavaScript y Tailwind CSS. Las 
 
 ## Abrir el portafolio
 
-Abre `index.html` en el navegador. El proyecto ya incluye `output.css` compilado.
-
-Si prefieres servirlo por HTTP, ejecuta este comando desde `portfolio-cv` y abre [localhost:8000](http://127.0.0.1:8000).
+Para cargar las dos galerías y el visor PDF, ejecuta este comando desde `portfolio-cv` y abre [el portafolio local](http://127.0.0.1:8000/). El proyecto ya incluye `output.css` compilado y los archivos de PDF.js.
 
 ```powershell
 python -m http.server 8000 --bind 127.0.0.1
 ```
+
+Si abres `index.html` con doble clic, selecciona el JSON correspondiente en cada sección. En este modo, el modal utiliza el lector PDF del navegador debido a las restricciones de acceso a archivos locales. En un servidor web o en GitHub Pages, ambas listas se cargan automáticamente.
+
+## Agregar y ordenar credenciales
+
+| Sección | Lista editable | Imágenes | Documentos |
+| --- | --- | --- | --- |
+| Claude Academy | [insignias.json](insignias.json) | [assets/insignias/](assets/insignias/) | [pdf/](pdf/) |
+| Cisco Networking Academy | [certificados.json](certificados.json) | [assets/certificados/](assets/certificados/) | [certificados/](certificados/) |
+
+1. Guarda la imagen y el PDF en las carpetas de la sección correspondiente. Para las insignias usa un PNG cuadrado con fondo transparente. Para los certificados puedes reutilizar una de las ilustraciones o agregar una imagen en proporción 10:7.
+2. Copia un objeto dentro del JSON y cambia los campos. Usa rutas relativas a `index.html` con barras `/` y respeta las mayúsculas de los archivos.
+3. Coloca el objeto en la posición deseada y separa los objetos con comas. Deja el último sin coma final. Guarda y recarga la página. Para actualizar el sitio publicado, sube el JSON, la imagen y el PDF al repositorio.
+
+Las galerías siguen el orden de cada lista, de izquierda a derecha y de arriba abajo. Para reordenarlas basta con mover los objetos en el JSON. No hace falta recompilar Tailwind.
+
+### Ejemplo de insignia
+
+```json
+{
+  "nombre": "Claude 101",
+  "imagen": "assets/insignias/claude-101.png",
+  "pdf": "pdf/claude-101.pdf"
+}
+```
+
+### Ejemplo de certificado
+
+```json
+{
+  "nombre": "Network Defense",
+  "tipo": "Curso",
+  "idioma": "en",
+  "imagen": "assets/certificados/defensa-de-red.svg",
+  "pdf": "certificados/Network_Defense.pdf"
+}
+```
+
+En certificados, `tipo` indica si es un curso o un módulo. El campo opcional `idioma` permite indicar cómo pronunciar el nombre. Se asume inglés para las insignias y español para los certificados.
+
+## Visor PDF
+
+Selecciona una credencial para abrir el PDF en un modal. Los controles permiten ampliar, reducir, restablecer el ajuste pulsando el porcentaje y descargar el original. Si hay varias páginas, aparecen controles de navegación. Cierra el visor con la **X**, con **Esc** o pulsando fuera del modal. Las galerías y el visor se omiten al imprimir el CV.
+
+El visor utiliza [PDF.js de Mozilla](https://mozilla.github.io/pdf.js/) y se carga al abrir la primera credencial. Los archivos de [assets/pdfjs/](assets/pdfjs/) proceden de `pdfjs-dist@5.6.205` y se distribuyen con su [licencia Apache 2.0](assets/pdfjs/LICENSE). Para actualizarlo, sustituye juntos `legacy/build/pdf.min.mjs` y `legacy/build/pdf.worker.min.mjs` por los de la misma versión, conserva la licencia y usa la extensión `.js` para que el servidor local entregue los módulos como JavaScript.
 
 ## Compilar Tailwind
 

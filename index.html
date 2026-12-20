@@ -55,6 +55,7 @@
   <link href="./assets/nick-alva.png" rel="icon" type="image/png">
   <link href="./output.css" rel="stylesheet">
   <link href="./print.css" rel="stylesheet" media="print">
+  <script src="./visor-pdf.js" defer></script>
   <script src="./app.js" defer></script>
 </head>
 
@@ -67,7 +68,7 @@
 
   <header data-screen class="border-b border-line">
     <div
-      class="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-x-6 gap-y-2 px-5 py-3 sm:grid sm:grid-cols-[1fr_auto_1fr] sm:px-8 sm:py-4 lg:px-12">
+      class="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-x-6 gap-y-2 px-5 py-3 sm:px-8 sm:py-4 md:grid md:grid-cols-[1fr_auto_1fr] lg:px-12">
       <a href="#inicio" aria-label="Nick Alva, inicio"
         class="inline-flex items-center gap-3 rounded-md text-sm font-semibold sm:justify-self-start">
         <span aria-hidden="true"
@@ -75,10 +76,12 @@
         <span>Portafolio</span>
       </a>
       <nav aria-label="Secciones del CV"
-        class="order-last flex w-full items-center justify-between gap-x-5 text-sm font-medium text-muted sm:order-none sm:w-auto sm:justify-start lg:gap-x-8">
+        class="order-last flex w-full flex-wrap items-center justify-center gap-x-2 text-center text-xs font-medium text-muted max-[24rem]:[&_a]:basis-[29%] min-[24rem]:justify-between min-[27rem]:text-sm md:order-none md:w-auto md:gap-x-5 lg:gap-x-8">
         <a href="#sobre-mi" class="rounded-sm py-2 hover:text-accent">Sobre mí</a>
         <a href="#proyectos" class="rounded-sm py-2 hover:text-accent">Proyectos</a>
         <a href="#tecnologias" class="rounded-sm py-2 hover:text-accent">Tecnologías</a>
+        <a href="#insignias" class="rounded-sm py-2 hover:text-accent" hidden>Insignias</a>
+        <a href="#certificados" class="rounded-sm py-2 hover:text-accent" hidden>Certificados</a>
       </nav>
       <button id="theme-button" type="button" aria-label="Modo de color" hidden
         class="grid size-11 cursor-pointer place-items-center rounded-lg border border-line bg-card text-ink hover:bg-tint sm:justify-self-end">
@@ -459,7 +462,105 @@
         </li>
       </ul>
     </section>
+
+    <section id="insignias" data-screen data-credenciales hidden class="scroll-mt-6 border-t border-line py-9 sm:py-10"
+      aria-labelledby="titulo-insignias">
+      <div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+        <h2 id="titulo-insignias" class="text-[1.75rem] font-semibold tracking-[-0.045em] text-balance sm:text-[2rem]">
+          Insignias de <span lang="en">Claude Academy</span>
+        </h2>
+        <p id="estado-insignias" class="text-sm text-muted" role="status"></p>
+      </div>
+
+      <label id="archivo-insignias" hidden class="mt-5 block text-sm text-muted">
+        Para ver las insignias en modo local, selecciona <strong>insignias.json</strong> de la carpeta del portafolio.
+        <input type="file" accept=".json,application/json"
+          class="mt-3 block max-w-full file:me-3 file:cursor-pointer file:rounded-lg file:border file:border-line file:bg-card file:px-3 file:py-2 file:text-ink">
+      </label>
+
+      <ul id="lista-insignias" role="list"
+        class="grid grid-cols-2 justify-items-center gap-x-4 gap-y-6 not-empty:mt-6 sm:grid-cols-3 sm:gap-8 min-[55rem]:grid-cols-4"></ul>
+      <template id="plantilla-insignia">
+        <li class="w-full max-w-[188px]">
+          <button type="button" aria-haspopup="dialog"
+            class="block w-full cursor-pointer rounded-xl hover:drop-shadow-md motion-safe:transition-transform motion-safe:hover:-translate-y-1">
+            <img lang="en" alt="" width="188" height="188" loading="lazy" class="aspect-square w-full object-contain">
+            <span class="sr-only"> (PDF)</span>
+          </button>
+        </li>
+      </template>
+    </section>
+
+    <section id="certificados" data-screen data-credenciales hidden class="scroll-mt-6 border-t border-line py-9 sm:py-10"
+      aria-labelledby="titulo-certificados">
+      <div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+        <h2 id="titulo-certificados" class="text-[1.75rem] font-semibold tracking-[-0.045em] text-balance sm:text-[2rem]">
+          Certificados de <span lang="en">Cisco Networking Academy</span>
+        </h2>
+        <p id="estado-certificados" class="text-sm text-muted" role="status"></p>
+      </div>
+
+      <label id="archivo-certificados" hidden class="mt-5 block text-sm text-muted">
+        Para ver los certificados en modo local, selecciona <strong>certificados.json</strong> de la carpeta del portafolio.
+        <input type="file" accept=".json,application/json"
+          class="mt-3 block max-w-full file:me-3 file:cursor-pointer file:rounded-lg file:border file:border-line file:bg-card file:px-3 file:py-2 file:text-ink">
+      </label>
+
+      <ul id="lista-certificados" role="list"
+        class="grid grid-cols-2 gap-3.5 not-empty:mt-6 sm:grid-cols-3 min-[56rem]:grid-cols-5"></ul>
+      <template id="plantilla-certificado">
+        <li>
+          <button type="button" aria-haspopup="dialog"
+            class="group flex h-full w-full cursor-pointer flex-col overflow-clip rounded-xl border border-line bg-card text-start hover:border-accent/55 motion-safe:transition-transform motion-safe:hover:-translate-y-1">
+            <img alt="" width="240" height="168" loading="lazy" class="aspect-[10/7] w-full bg-tint object-contain">
+            <span class="flex w-full items-center justify-between gap-1 px-3 pt-3 text-accent">
+              <span data-tipo class="text-[11px] font-semibold tracking-widest uppercase"></span>
+              <svg aria-hidden="true" class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5" />
+              </svg>
+            </span>
+            <span data-nombre class="px-3 pt-1 pb-4 text-[15px] leading-snug font-semibold tracking-tight text-balance group-hover:text-accent"></span>
+            <span class="sr-only"> (PDF)</span>
+          </button>
+        </li>
+      </template>
+    </section>
   </main>
+
+  <dialog id="visor-pdf" data-screen closedby="any" aria-labelledby="titulo-pdf"
+    class="m-auto w-[min(64rem,100%-1.5rem)] max-w-none flex-col overflow-hidden rounded-2xl border border-line bg-card text-ink shadow-2xl open:flex">
+    <header class="flex items-center justify-between gap-3 border-b border-line py-2 ps-4 pe-2 sm:ps-5">
+      <h1 id="titulo-pdf" class="leading-snug font-semibold tracking-tight sm:text-lg"></h1>
+      <form method="dialog">
+        <button type="submit" autofocus class="pdf-control" aria-label="Cerrar visor">
+          <svg aria-hidden="true" class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="2" stroke-linecap="round"><path d="m6 6 12 12M18 6 6 18" /></svg>
+        </button>
+      </form>
+    </header>
+    <div id="pagina-pdf" tabindex="0" role="region" aria-label="Documento PDF"
+      class="flex min-h-0 overflow-auto bg-tint focus-visible:-outline-offset-2">
+      <p role="status" class="m-auto p-5 text-center text-sm text-muted"></p>
+    </div>
+    <div class="flex flex-wrap items-center justify-between gap-x-2 border-t border-line p-2 text-sm font-medium sm:px-4">
+      <div id="zoom-pdf" hidden class="flex items-center">
+        <button type="button" class="pdf-control text-xl" aria-label="Alejar" data-zoom="-1">−</button>
+        <button type="button" class="pdf-control min-w-14 tabular-nums" aria-label="Ajustar a la ventana" data-zoom="0">100 %</button>
+        <button type="button" class="pdf-control text-xl" aria-label="Acercar" data-zoom="1">+</button>
+      </div>
+      <div id="paginacion-pdf" hidden class="flex items-center">
+        <button type="button" class="pdf-control text-xl" aria-label="Página anterior">‹</button>
+        <span class="tabular-nums" role="status"></span>
+        <button type="button" class="pdf-control text-xl" aria-label="Página siguiente">›</button>
+      </div>
+      <a id="descargar-pdf" download class="pdf-control ms-auto gap-2 px-3 text-accent">
+        <svg aria-hidden="true" class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+          stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5" /></svg>
+        Descargar<span class="hidden sm:inline">PDF</span>
+      </a>
+    </div>
+  </dialog>
 
   <footer data-screen class="mx-auto max-w-5xl px-5 sm:px-8 lg:px-12">
     <div class="flex justify-end border-t border-line py-5 text-sm text-muted">

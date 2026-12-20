@@ -1,0 +1,33 @@
+[
+  {
+    "nombre": "Introducción a Cisco Packet Tracer",
+    "tipo": "Módulo",
+    "imagen": "assets/certificados/packet-tracer.svg",
+    "pdf": "certificados/Getting_Started_with_Cisco_Packet_Tracer.pdf"
+  },
+  {
+    "nombre": "Introducción a la Ciberseguridad",
+    "tipo": "Curso",
+    "imagen": "assets/certificados/ciberseguridad.svg",
+    "pdf": "certificados/Introduction_to_Cybersecurity.pdf"
+  },
+  {
+    "nombre": "Seguridad de Terminales",
+    "tipo": "Curso",
+    "imagen": "assets/certificados/terminales.svg",
+    "pdf": "certificados/Endpoint_Security.pdf"
+  },
+  {
+    "nombre": "Network Defense",
+    "tipo": "Curso",
+    "idioma": "en",
+    "imagen": "assets/certificados/defensa-de-red.svg",
+    "pdf": "certificados/Network_Defense.pdf"
+  },
+  {
+    "nombre": "Gestión de Amenazas Cibernéticas",
+    "tipo": "Curso",
+    "imagen": "assets/certificados/amenazas.svg",
+    "pdf": "certificados/Cyber_Threat_Management.pdf"
+  }
+]
