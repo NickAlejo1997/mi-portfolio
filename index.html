@@ -80,8 +80,8 @@
         <a href="#sobre-mi" class="rounded-sm py-2 hover:text-accent">Sobre mí</a>
         <a href="#proyectos" class="rounded-sm py-2 hover:text-accent">Proyectos</a>
         <a href="#tecnologias" class="rounded-sm py-2 hover:text-accent">Tecnologías</a>
-        <a href="#insignias" class="rounded-sm py-2 hover:text-accent" hidden>Insignias</a>
         <a href="#certificados" class="rounded-sm py-2 hover:text-accent" hidden>Certificados</a>
+        <a href="#insignias" class="rounded-sm py-2 hover:text-accent" hidden>Insignias</a>
       </nav>
       <button id="theme-button" type="button" aria-label="Modo de color" hidden
         class="grid size-11 cursor-pointer place-items-center rounded-lg border border-line bg-card text-ink hover:bg-tint sm:justify-self-end">
@@ -463,34 +463,6 @@
       </ul>
     </section>
 
-    <section id="insignias" data-screen data-credenciales hidden class="scroll-mt-6 border-t border-line py-9 sm:py-10"
-      aria-labelledby="titulo-insignias">
-      <div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-        <h2 id="titulo-insignias" class="text-[1.75rem] font-semibold tracking-[-0.045em] text-balance sm:text-[2rem]">
-          Insignias de <span lang="en">Claude Academy</span>
-        </h2>
-        <p id="estado-insignias" class="text-sm text-muted" role="status"></p>
-      </div>
-
-      <label id="archivo-insignias" hidden class="mt-5 block text-sm text-muted">
-        Para ver las insignias en modo local, selecciona <strong>insignias.json</strong> de la carpeta del portafolio.
-        <input type="file" accept=".json,application/json"
-          class="mt-3 block max-w-full file:me-3 file:cursor-pointer file:rounded-lg file:border file:border-line file:bg-card file:px-3 file:py-2 file:text-ink">
-      </label>
-
-      <ul id="lista-insignias" role="list"
-        class="grid grid-cols-2 justify-items-center gap-x-4 gap-y-6 not-empty:mt-6 sm:grid-cols-3 sm:gap-8 min-[55rem]:grid-cols-4"></ul>
-      <template id="plantilla-insignia">
-        <li class="w-full max-w-[188px]">
-          <button type="button" aria-haspopup="dialog"
-            class="block w-full cursor-pointer rounded-xl hover:drop-shadow-md motion-safe:transition-transform motion-safe:hover:-translate-y-1">
-            <img lang="en" alt="" width="188" height="188" loading="lazy" class="aspect-square w-full object-contain">
-            <span class="sr-only"> (PDF)</span>
-          </button>
-        </li>
-      </template>
-    </section>
-
     <section id="certificados" data-screen data-credenciales hidden class="scroll-mt-6 border-t border-line py-9 sm:py-10"
       aria-labelledby="titulo-certificados">
       <div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
@@ -521,6 +493,34 @@
               </svg>
             </span>
             <span data-nombre class="px-3 pt-1 pb-4 text-[15px] leading-snug font-semibold tracking-tight text-balance group-hover:text-accent"></span>
+            <span class="sr-only"> (PDF)</span>
+          </button>
+        </li>
+      </template>
+    </section>
+
+    <section id="insignias" data-screen data-credenciales hidden class="scroll-mt-6 border-t border-line py-9 sm:py-10"
+      aria-labelledby="titulo-insignias">
+      <div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+        <h2 id="titulo-insignias" class="text-[1.75rem] font-semibold tracking-[-0.045em] text-balance sm:text-[2rem]">
+          Insignias de <span lang="en">Claude Academy</span>
+        </h2>
+        <p id="estado-insignias" class="text-sm text-muted" role="status"></p>
+      </div>
+
+      <label id="archivo-insignias" hidden class="mt-5 block text-sm text-muted">
+        Para ver las insignias en modo local, selecciona <strong>insignias.json</strong> de la carpeta del portafolio.
+        <input type="file" accept=".json,application/json"
+          class="mt-3 block max-w-full file:me-3 file:cursor-pointer file:rounded-lg file:border file:border-line file:bg-card file:px-3 file:py-2 file:text-ink">
+      </label>
+
+      <ul id="lista-insignias" role="list"
+        class="grid grid-cols-2 justify-items-center gap-x-4 gap-y-6 not-empty:mt-6 sm:grid-cols-3 sm:gap-8 min-[55rem]:grid-cols-4"></ul>
+      <template id="plantilla-insignia">
+        <li class="w-full max-w-[188px]">
+          <button type="button" aria-haspopup="dialog"
+            class="block w-full cursor-pointer rounded-xl hover:drop-shadow-md motion-safe:transition-transform motion-safe:hover:-translate-y-1">
+            <img lang="en" alt="" width="188" height="188" loading="lazy" class="aspect-square w-full object-contain">
             <span class="sr-only"> (PDF)</span>
           </button>
         </li>

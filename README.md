@@ -16,24 +16,14 @@ Si abres `index.html` con doble clic, selecciona el JSON correspondiente en cada
 
 | Sección | Lista editable | Imágenes | Documentos |
 | --- | --- | --- | --- |
-| Claude Academy | [insignias.json](insignias.json) | [assets/insignias/](assets/insignias/) | [pdf/](pdf/) |
 | Cisco Networking Academy | [certificados.json](certificados.json) | [assets/certificados/](assets/certificados/) | [certificados/](certificados/) |
+| Claude Academy | [insignias.json](insignias.json) | [assets/insignias/](assets/insignias/) | [pdf/](pdf/) |
 
 1. Guarda la imagen y el PDF en las carpetas de la sección correspondiente. Para las insignias usa un PNG cuadrado con fondo transparente. Para los certificados puedes reutilizar una de las ilustraciones o agregar una imagen en proporción 10:7.
 2. Copia un objeto dentro del JSON y cambia los campos. Usa rutas relativas a `index.html` con barras `/` y respeta las mayúsculas de los archivos.
 3. Coloca el objeto en la posición deseada y separa los objetos con comas. Deja el último sin coma final. Guarda y recarga la página. Para actualizar el sitio publicado, sube el JSON, la imagen y el PDF al repositorio.
 
-Las galerías siguen el orden de cada lista, de izquierda a derecha y de arriba abajo. Para reordenarlas basta con mover los objetos en el JSON. No hace falta recompilar Tailwind.
-
-### Ejemplo de insignia
-
-```json
-{
-  "nombre": "Claude 101",
-  "imagen": "assets/insignias/claude-101.png",
-  "pdf": "pdf/claude-101.pdf"
-}
-```
+El portafolio muestra primero los certificados y luego las insignias. Cada galería sigue el orden de su JSON, de izquierda a derecha y de arriba abajo. Para reordenar las credenciales, mueve los objetos en la lista correspondiente. No hace falta recompilar Tailwind.
 
 ### Ejemplo de certificado
 
@@ -47,7 +37,17 @@ Las galerías siguen el orden de cada lista, de izquierda a derecha y de arriba 
 }
 ```
 
-En certificados, `tipo` indica si es un curso o un módulo. El campo opcional `idioma` permite indicar cómo pronunciar el nombre. Se asume inglés para las insignias y español para los certificados.
+En certificados, `tipo` indica si es un curso o un módulo. El campo opcional `idioma` permite indicar cómo pronunciar el nombre. Se asume español para los certificados e inglés para las insignias.
+
+### Ejemplo de insignia
+
+```json
+{
+  "nombre": "Claude 101",
+  "imagen": "assets/insignias/claude-101.png",
+  "pdf": "pdf/claude-101.pdf"
+}
+```
 
 ## Visor PDF
 

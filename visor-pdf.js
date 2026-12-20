@@ -7,6 +7,7 @@ const [zoomOut, fitPage, zoomIn] = zoomControls.querySelectorAll('button');
 const [previousPage, nextPage] = pageControls.querySelectorAll('button');
 const zoomLevels = [1, 1.25, 1.5, 2, 2.5, 3, 4];
 let zoomIndex = 0;
+let pdfInUse = false;
 
 function setPdfZoom(index) {
   const factor = zoomLevels[index] / zoomLevels[zoomIndex];
@@ -24,6 +25,13 @@ zoomOut.addEventListener('click', () => setPdfZoom(zoomIndex - 1));
 fitPage.addEventListener('click', () => setPdfZoom(0));
 zoomIn.addEventListener('click', () => setPdfZoom(zoomIndex + 1));
 
+// Si el toque ya cerró el visor, evita que el navegador envíe otro clic a la tarjeta del fondo.
+pdfDialog.addEventListener('touchend', event => {
+  if (event.target === pdfDialog && !pdfDialog.open && event.cancelable) {
+    event.preventDefault();
+  }
+}, { passive: false });
+
 // Compatibilidad con navegadores que aún no admiten closedby="any".
 if (!('closedBy' in pdfDialog)) {
   pdfDialog.addEventListener('click', event => {
@@ -35,6 +43,9 @@ if (!('closedBy' in pdfDialog)) {
 }
 
 async function openPdf({ nombre, pdf }, language) {
+  // El atributo open desaparece antes de que el evento close termine de limpiar el visor.
+  if (pdfInUse) return;
+
   const title = document.querySelector('#titulo-pdf');
   title.textContent = nombre;
   title.lang = language;
@@ -44,6 +55,7 @@ async function openPdf({ nombre, pdf }, language) {
   zoomControls.hidden = true;
   pageControls.hidden = true;
   pdfDialog.showModal();
+  pdfInUse = true;
 
   let task;
   let closed = false;
@@ -52,6 +64,7 @@ async function openPdf({ nombre, pdf }, language) {
     previousPage.onclick = nextPage.onclick = null;
     pdfStage.replaceChildren();
     task?.destroy();
+    pdfInUse = false;
   }, { once: true });
 
   // El protocolo file: restringe los módulos y las peticiones de PDF.js.
