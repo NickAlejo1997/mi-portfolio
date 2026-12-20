@@ -59,6 +59,63 @@
     overscroll-behavior: contain;
   }
 
+  .pdf-carousel-panel {
+    position: relative;
+    display: flex;
+    flex: 0 0 100%;
+    inline-size: 100%;
+    block-size: 100%;
+    align-items: center;
+    justify-content: center;
+    overflow: visible;
+  }
+
+  .pdf-page-frame {
+    position: relative;
+    flex: none;
+    inline-size: calc(min(100cqw, 100cqh * var(--ratio)) * var(--zoom, 1));
+    aspect-ratio: var(--ratio);
+  }
+
+  .pdf-page-art {
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline-start: 0;
+    transform-origin: top left;
+  }
+
+  .pdf-page-canvas {
+    display: block;
+    inline-size: 100%;
+    block-size: 100%;
+  }
+
+  .pdf-annotation-layer {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    transform-origin: 0 0;
+  }
+
+  .pdf-annotation-layer section {
+    position: absolute;
+    box-sizing: border-box;
+    pointer-events: auto;
+    transform-origin: 0 0;
+  }
+
+  .pdf-annotation-layer :is(.linkAnnotation, .buttonWidgetAnnotation.pushButton) > a {
+    position: absolute;
+    inset: 0;
+    inline-size: 100%;
+    block-size: 100%;
+  }
+
+  .pdf-annotation-layer .linkAnnotation > a:focus-visible {
+    outline: 2px solid Highlight;
+    outline-offset: 1px;
+  }
+
   #cargando-pdf, #error-pdf {
     @apply max-w-sm flex-col text-center;
   }

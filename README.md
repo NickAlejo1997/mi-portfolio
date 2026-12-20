@@ -55,6 +55,8 @@ Selecciona una credencial y usa **Anterior** o **Siguiente** para recorrer los P
 
 En el móvil, desliza un dedo sobre el PDF hacia la **izquierda** para avanzar o hacia la **derecha** para volver. Si amplías el documento con los controles del visor o con dos dedos, puedes recorrerlo sin cambiar de PDF. Vuelve al **100 %** en el visor y al zoom normal del navegador para reactivar los gestos de navegación.
 
+Al deslizar, la página sigue el dedo y deja ver el PDF siguiente o anterior. Los enlaces del PDF se pueden pulsar y se abren en otra pestaña.
+
 También puedes usar **←** y **→**. Si el documento ampliado tiene el foco, las flechas permiten desplazarte por él. Cada PDF se abre en su primera página y ajustado a la ventana. Si tiene varias páginas, aparecen controles separados para pasar de página.
 
 Con los gestos, los botones o el teclado, el siguiente PDF entra por la derecha y el anterior por la izquierda. Si activas la opción de reducir el movimiento en tu dispositivo, el visor omite esta animación.
