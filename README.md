@@ -57,6 +57,8 @@ En el móvil, desliza un dedo sobre el PDF hacia la **izquierda** para avanzar o
 
 También puedes usar **←** y **→**. Si el documento ampliado tiene el foco, las flechas permiten desplazarte por él. Cada PDF se abre en su primera página y ajustado a la ventana. Si tiene varias páginas, aparecen controles separados para pasar de página.
 
+Con los gestos, los botones o el teclado, el siguiente PDF entra por la derecha y el anterior por la izquierda. Si activas la opción de reducir el movimiento en tu dispositivo, el visor omite esta animación.
+
 Pulsa el porcentaje para restablecer el zoom o **Descargar** para guardar el PDF actual. Cierra el visor con la **X**, con **Esc** o pulsando fuera del modal. Las galerías y el visor se omiten al imprimir el CV.
 
 Si la vista previa falla, pulsa **Reintentar** para volver a cargar el mismo PDF o **Descargar** para abrirlo en tu dispositivo.

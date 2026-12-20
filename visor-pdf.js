@@ -20,6 +20,7 @@ function setPdfZoom(index) {
   const centerX = pdfStage.scrollLeft + pdfStage.clientWidth / 2;
   const centerY = pdfStage.scrollTop + pdfStage.clientHeight / 2;
   zoomIndex = index;
+  updatePdfTouchAction();
   pdfStage.style.setProperty('--zoom', zoomLevels[index]);
   pdfStage.scrollTo(centerX * factor - pdfStage.clientWidth / 2, centerY * factor - pdfStage.clientHeight / 2);
   fitPage.textContent = `${zoomLevels[index] * 100} %`;
@@ -36,6 +37,13 @@ function canSwipePdf() {
   return pdfDialog.open && (zoomControls.hidden || zoomIndex === 0) &&
     (window.visualViewport?.scale ?? 1) <= 1;
 }
+
+// Reserva el desplazamiento horizontal solo mientras el documento está ajustado.
+function updatePdfTouchAction() {
+  pdfStage.style.touchAction = canSwipePdf() ? 'pan-y pinch-zoom' : 'auto';
+}
+
+window.visualViewport?.addEventListener('resize', updatePdfTouchAction);
 
 // Escuchar en el diálogo permite cancelar el gesto si el segundo dedo cae fuera del PDF.
 pdfDialog.addEventListener('touchstart', event => {
@@ -98,6 +106,7 @@ function openPdf(documents, startIndex) {
 
   function selectPdf(position) {
     if (position < 0 || position >= documents.length) return;
+    const direction = Math.sign(position - index);
     // Un PDF que termine de cargar tarde no debe reemplazar al seleccionado.
     currentLoad?.abort();
     currentLoad = new AbortController();
@@ -109,7 +118,7 @@ function openPdf(documents, startIndex) {
     if (focused === previousPdf && previousPdf.disabled) nextPdf.focus();
     if (focused === nextPdf && nextPdf.disabled) previousPdf.focus();
     documentControls.querySelector('span').textContent = `PDF ${index + 1} de ${documents.length}`;
-    renderPdf(documents[index], currentLoad.signal);
+    renderPdf(documents[index], currentLoad.signal, direction);
   }
 
   previousPdf.onclick = () => selectPdf(index - 1);
@@ -120,6 +129,7 @@ function openPdf(documents, startIndex) {
   };
   selectPdf(startIndex);
   pdfDialog.showModal();
+  updatePdfTouchAction();
   pdfInUse = true;
   pdfDialog.addEventListener('close', () => {
     currentLoad.abort();
@@ -137,24 +147,52 @@ function showPdfContent(content) {
   pdfStage.scrollTo(0, 0);
 }
 
-async function renderPdf({ nombre, pdf, idioma }, signal) {
+function slidePdf(direction, entering, signal) {
+  if (!direction || !pdfStage.animate || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  const center = { transform: 'translateX(0)', opacity: 1 };
+  const side = { transform: `translateX(${direction * (entering ? 55 : -55)}%)`, opacity: 0 };
+  const slide = pdfStage.animate(entering ? [side, center] : [center, side], {
+    duration: entering ? 250 : 150,
+    easing: entering ? 'cubic-bezier(.2,.75,.25,1)' : 'ease-in'
+  });
+  const cancel = () => slide.cancel();
+  const cleanup = () => signal.removeEventListener('abort', cancel);
+  signal.addEventListener('abort', cancel, { once: true });
+  return slide.finished.then(cleanup, cleanup);
+}
+
+async function renderPdf({ nombre, pdf, idioma }, signal, direction) {
   const title = document.querySelector('#titulo-pdf');
   title.textContent = nombre;
   title.lang = idioma;
   document.querySelector('#descargar-pdf').href = pdf;
   zoomControls.hidden = true;
   pageControls.hidden = true;
+  swipeStart = null;
+  const exit = slidePdf(direction, false, signal);
 
   // El protocolo file: restringe los módulos y las peticiones de PDF.js.
   if (location.protocol === 'file:') {
+    await exit;
+    if (signal.aborted) return;
     const frame = document.createElement('iframe');
     frame.title = nombre;
     frame.src = pdf;
     showPdfContent(frame);
+    slidePdf(direction, true, signal);
     return;
   }
 
-  showPdfContent(pdfLoading);
+  // La descarga empieza durante la salida del PDF anterior.
+  const loading = Promise.resolve(exit).then(() => {
+    if (signal.aborted) return;
+    showPdfContent(pdfLoading);
+    updatePdfTouchAction();
+    if (exit) pdfLoading.animate([{ opacity: 0 }, { opacity: 1 }], {
+      delay: 100, duration: 120, fill: 'backwards'
+    });
+  });
   try {
     const pdfjs = await import('./assets/pdfjs/pdf.min.js');
     if (signal.aborted) return;
@@ -167,7 +205,7 @@ async function renderPdf({ nombre, pdf, idioma }, signal) {
     const doc = await task.promise;
     if (signal.aborted) return;
 
-    async function showPage(number) {
+    async function showPage(number, slideDirection = 0) {
       previousPage.disabled = nextPage.disabled = true;
       const page = await doc.getPage(number);
       if (signal.aborted) return;
@@ -181,9 +219,11 @@ async function renderPdf({ nombre, pdf, idioma }, signal) {
       canvas.setAttribute('role', 'img');
       canvas.setAttribute('aria-label', `${nombre}, página ${number} de ${doc.numPages}`);
       await page.render({ canvas, viewport }).promise;
+      await loading;
       if (signal.aborted) return;
       showPdfContent(canvas);
       setPdfZoom(0);
+      slidePdf(slideDirection, true, signal);
       zoomControls.hidden = false;
       pageControls.hidden = doc.numPages === 1;
       pageControls.querySelector('span').textContent = `Página ${number} de ${doc.numPages}`;
@@ -193,12 +233,13 @@ async function renderPdf({ nombre, pdf, idioma }, signal) {
       nextPage.onclick = () => showPage(number + 1).catch(showError);
     }
 
-    await showPage(1);
+    await showPage(1, direction);
   } catch (error) {
     showError(error);
   }
 
-  function showError(error) {
+  async function showError(error) {
+    await loading;
     if (signal.aborted) return;
     console.error('No se pudo mostrar el PDF', error);
     zoomControls.hidden = pageControls.hidden = true;
