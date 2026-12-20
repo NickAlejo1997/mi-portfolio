@@ -51,7 +51,11 @@ En certificados, `tipo` indica si es un curso o un módulo. El campo opcional `i
 
 ## Visor PDF
 
-Selecciona una credencial para abrir el PDF en un modal. Los controles permiten ampliar, reducir, restablecer el ajuste pulsando el porcentaje y descargar el original. Si hay varias páginas, aparecen controles de navegación. Cierra el visor con la **X**, con **Esc** o pulsando fuera del modal. Las galerías y el visor se omiten al imprimir el CV.
+Selecciona una credencial y usa **Anterior** o **Siguiente** para recorrer los PDF de esa galería sin cerrar el visor. El contador indica la posición en el JSON. Al llegar al primer o al último documento, se desactiva el botón correspondiente.
+
+También puedes usar **←** y **→**. Si el documento ampliado tiene el foco, las flechas permiten desplazarte por él. Cada PDF se abre en su primera página y ajustado a la ventana. Si tiene varias páginas, aparecen controles separados para pasar de página.
+
+Pulsa el porcentaje para restablecer el zoom o **Descargar** para guardar el PDF actual. Cierra el visor con la **X**, con **Esc** o pulsando fuera del modal. Las galerías y el visor se omiten al imprimir el CV.
 
 El visor utiliza [PDF.js de Mozilla](https://mozilla.github.io/pdf.js/) y se carga al abrir la primera credencial. Los archivos de [assets/pdfjs/](assets/pdfjs/) proceden de `pdfjs-dist@5.6.205` y se distribuyen con su [licencia Apache 2.0](assets/pdfjs/LICENSE). Para actualizarlo, sustituye juntos `legacy/build/pdf.min.mjs` y `legacy/build/pdf.worker.min.mjs` por los de la misma versión, conserva la licencia y usa la extensión `.js` para que el servidor local entregue los módulos como JavaScript.
 

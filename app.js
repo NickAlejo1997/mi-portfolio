@@ -49,6 +49,7 @@ function isPortfolioPath(path) {
 function renderCredentials(section, entries) {
   const template = section.querySelector('template');
   const items = document.createDocumentFragment();
+  const documents = [];
 
   for (const entry of entries) {
     if (typeof entry?.nombre !== 'string' || !entry.nombre.trim() ||
@@ -71,11 +72,13 @@ function renderCredentials(section, entries) {
       image.lang = language;
     }
     image.src = entry.imagen;
-    item.querySelector('button').addEventListener('click', () => openPdf(entry, language));
+    const index = documents.length;
+    documents.push({ nombre: entry.nombre, pdf: entry.pdf, idioma: language });
+    item.querySelector('button').addEventListener('click', () => openPdf(documents, index));
     items.append(item);
   }
 
-  const count = items.childElementCount;
+  const count = documents.length;
   section.querySelector('ul').replaceChildren(items);
   section.querySelector('[role="status"]').textContent =
     count === 1 ? '1 credencial en PDF' : `${count} credenciales en PDF`;
