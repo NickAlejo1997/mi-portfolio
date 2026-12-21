@@ -82,7 +82,7 @@ npx @tailwindcss/cli -i ./input.css -o ./output.css --watch
 
 - Edita `index.html` para actualizar el perfil, las tecnologías y las fichas de los repositorios.
 - El portafolio abre en modo claro de forma predeterminada. El botón de la cabecera cambia el tema y guarda tu elección en el navegador.
-- Pulsa **Ctrl+P** en Windows o Linux, o **⌘P** en macOS. En el diálogo del navegador, elige una impresora o **Guardar como PDF**. `print.css` controla la versión A4.
+  - Pulsa **Ctrl+P** en Windows o Linux, o **⌘P** en macOS. En el diálogo del navegador, elige una impresora o **Guardar como PDF**. La versión A4 incluye las tarjetas visuales de certificados e insignias, sin el visor modal. El enlace impreso se actualiza con el dominio donde se publica el sitio.
 
 ## Referencias de diseño
 

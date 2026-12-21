@@ -35,6 +35,26 @@ window.addEventListener('storage', (event) => {
 applyTheme(themeMeta.content);
 themeButton.hidden = false;
 
+const printPortfolioLink = document.querySelector('#print-portfolio-link');
+if (printPortfolioLink) {
+  const isLocalAddress = ['localhost', '127.0.0.1', '::1'].includes(location.hostname);
+  const isHostedAddress = ['http:', 'https:'].includes(location.protocol) && !isLocalAddress;
+  const portfolioUrl = new URL(
+    isHostedAddress
+      ? location.href
+      : document.querySelector('link[rel="canonical"]').href
+  );
+  portfolioUrl.search = '';
+  portfolioUrl.hash = '';
+  if (portfolioUrl.pathname.endsWith('index.html')) {
+    portfolioUrl.pathname = portfolioUrl.pathname.slice(0, -'index.html'.length);
+  } else if (!portfolioUrl.pathname.endsWith('/')) {
+    portfolioUrl.pathname += '/';
+  }
+  printPortfolioLink.href = portfolioUrl.href;
+  printPortfolioLink.textContent = portfolioUrl.href;
+}
+
 const portfolioRoot = new URL('./', document.baseURI);
 
 function isPortfolioPath(path) {

@@ -74,6 +74,100 @@ body {
   break-after: avoid;
 }
 
+[data-screen][data-credenciales] {
+  display: block !important;
+  margin-top: 4mm;
+  padding: 0;
+  border: 0;
+  break-inside: avoid-page;
+}
+
+[data-credenciales] h2 {
+  margin-bottom: 2mm;
+  font-size: 13pt;
+  break-after: avoid;
+}
+
+#lista-certificados,
+#lista-insignias {
+  display: grid !important;
+  margin: 2mm 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+#lista-certificados {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 2.5mm;
+}
+
+#lista-insignias {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 3mm 4mm;
+}
+
+#lista-certificados > li,
+#lista-insignias > li {
+  min-width: 0;
+  max-width: none;
+  width: 100%;
+  break-inside: avoid;
+}
+
+#lista-certificados button,
+#lista-insignias button {
+  display: flex;
+  width: 100%;
+  height: auto;
+  flex-direction: column;
+  padding: 0;
+  border: 0.5pt solid var(--color-line);
+  border-radius: 1.5mm;
+  background: #fff;
+  color: var(--color-ink);
+  text-align: left;
+  box-shadow: none;
+  transform: none;
+  break-inside: avoid;
+}
+
+#lista-certificados img,
+#lista-insignias img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  background: #fff;
+  print-color-adjust: exact;
+}
+
+#lista-certificados img {
+  aspect-ratio: 10 / 7;
+}
+
+#lista-certificados [data-tipo] {
+  padding: 1.5mm 2mm 0;
+  font-size: 7pt;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+}
+
+#lista-certificados [data-nombre] {
+  padding: 1mm 2mm 2mm;
+  font-size: 8pt;
+  line-height: 1.2;
+}
+
+#lista-certificados button > span:first-of-type svg,
+#lista-certificados button > .sr-only,
+#lista-insignias button > .sr-only {
+  display: none;
+}
+
+#visor-pdf {
+  display: none !important;
+}
+
 .about-copy {
   max-width: none;
   line-height: inherit;
